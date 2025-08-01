@@ -1,0 +1,99 @@
+/* Sticky glossy AppBar base */
+.MuiAppBar-root {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(199, 34, 34, 0.08); /* base fallback */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+.custom-header {
+  position: relative; /* ⬅️ Important for ::before to work properly */
+  background: rgba(44, 56, 217, 0.408);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(108, 112, 228, 0.26);
+  box-shadow: 0 4px 10px rgba(16, 242, 88, 0.942);
+  color: #000000;
+}
+
+
+/* Optional shine overlay */
+.custom-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(77, 89, 216, 0.455) 0%,
+    rgba(1, 29, 82, 0.871) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure Toolbar content is above shine */
+.MuiToolbar-root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Search input container */
+.custom-search .MuiInputBase-root {
+  background-color: rgba(36, 47, 152, 0.447);
+  border-radius: 6px;
+  color: #fff;
+}
+
+/* Input text */
+.custom-search input {
+  background-color: transparent;
+  color: #f2f2f2;
+}
+
+/* Label text */
+.custom-search label {
+  color: #e9dddd;
+}
+
+/* Input borders */
+.custom-search .MuiOutlinedInput-notchedOutline {
+  border-color: #aaa;
+}
+.custom-search .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #ccc;
+}
+.custom-search .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #fff;
+}
+
+/* City buttons */
+.city-buttons .MuiButton-outlined {
+  border-color: #bbb;
+  color: #f0f0f0;
+  text-transform: none;
+}
+.city-buttons .MuiButton-outlined:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .city-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .custom-search .MuiInputBase-root {
+    font-size: 0.9rem;
+  }
+
+  .MuiAppBar-root {
+    padding: 0.5rem;
+  }
+}
